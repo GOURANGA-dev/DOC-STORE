@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Document": {
+      "title": "Document",
+      "description": "An encrypted document uploaded or scanned by a user in DOC STORE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["PDF", "JPG", "PNG"]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "sizeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "uploadDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "favourite": {
+          "type": "boolean"
+        },
+        "storageStatus": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "previewVariant": {
+          "type": "string",
+          "enum": [
+            "aadhaar",
+            "pan",
+            "passport",
+            "driving",
+            "voter",
+            "bank",
+            "education",
+            "scanned",
+            "uploaded"
+          ]
+        },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 950000
+        },
+        "pages": {
+          "type": "array"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "category",
+        "icon",
+        "fileType",
+        "sizeBytes",
+        "sizeLabel",
+        "uploadDate",
+        "favourite",
+        "storageStatus",
+        "previewVariant"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/documents/{documentId}": {
+      "schema": "Document",
+      "description": "End-to-end encrypted user documents stored in Cloud Firestore."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "459934791206",
+    "project_id": "gen-lang-client-0070014111",
+    "storage_bucket": "gen-lang-client-0070014111.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:459934791206:android:b1f721f82d07fb099d18e7",
+        "android_client_info": {
+          "package_name": "com.docstore.vault"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "459934791206-0iqke89g1d2jvov63h08lafssd5n3hnn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJXtec1OUEofSsMTKhBRQz4dH9dcwgm1Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "459934791206-0iqke89g1d2jvov63h08lafssd5n3hnn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

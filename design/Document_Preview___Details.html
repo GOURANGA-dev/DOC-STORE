@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sample_Aadhaar_Card.pdf - Digital Document Locker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#7f2500",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-error-container": "#93000a",
+            "outline": "#747686",
+            "on-primary-container": "#cad3ff",
+            "surface-tint": "#2151da",
+            "primary-container": "#1d4ed8",
+            "tertiary-container": "#a73400",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#ffc9b7",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dae2fd",
+            "on-primary-fixed": "#001551",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#0039b5",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface": "#f8f9ff",
+            "on-surface-variant": "#434655",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-fixed": "#390c00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#0037b0",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-primary": "#b7c4ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#832700",
+            "outline-variant": "#c4c5d7",
+            "on-secondary-fixed": "#131b2e",
+            "error-container": "#ffdad6",
+            "secondary": "#565e74",
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#dae2fd",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .star-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar (Task-Focused) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<button aria-label="Go back" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div class="min-w-0">
+<h1 class="font-title-md text-title-md text-on-surface truncate" id="doc-title">Sample_Aadhaar_Card.pdf</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+              Encrypted
+            </span>
+</div>
+</div>
+</div>
+<button aria-label="Toggle favourite" class="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" id="fav-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" id="fav-icon">star</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-28 space-y-4">
+<!-- Document Preview Card -->
+<section aria-label="Document Preview" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden">
+<!-- Preview Toolbar -->
+<div class="px-4 py-2.5 bg-surface-container-low/60 border-b border-outline-variant/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Page 1 of 1</span>
+<div class="flex items-center gap-1">
+<button aria-label="Zoom out" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all" id="zoom-out-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_out</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface min-w-[44px] text-center" id="zoom-level">100%</span>
+<button aria-label="Zoom in" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all" id="zoom-in-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<button aria-label="Fit to screen" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all" id="fit-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">fit_screen</span>
+</button>
+</div>
+</div>
+<!-- Preview Canvas -->
+<div class="p-4 bg-surface-container-low/40 flex items-center justify-center overflow-auto min-h-[280px]">
+<div class="w-full transition-transform duration-200 origin-center" id="preview-wrapper">
+<!-- Crisp Sample Aadhaar Card Mockup -->
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-2.5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">GOVERNMENT OF INDIA</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Unique Identification Authority</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded">AADHAAR</span>
+</div>
+<div class="flex gap-3.5 items-start">
+<img alt="Document Holder Portrait" class="w-16 h-20 rounded-lg object-cover border border-outline-variant/60 bg-surface-container-low shrink-0" data-alt="A clean, formal passport-style portrait photograph of an adult Indian citizen against a plain light-grey studio background, soft even lighting, sharp focus, corporate and official government ID aesthetic matching a minimalist light-mode document interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp6IHneu0EDwxTxzuy7o_FZ7PhDRPnDIKP_pMN0RzsjkPDVHlJkN-AxBI4yiF29Hi7nY-p4OS_fKk0gigtJFy0RXWPFIAQyFQoXDgj9MYqZ9ew2T-s4yQmS_oMQew4R2lBUWqmdvPPRr866lK3Bhg3OxszCpA2-wdctt6ouvu6hBQd2Wo5N-xJ1zdoO7iMrtBujlp1LxGpi-Z__juj0aH2RaueF-k8plAMOgJfSH_t"/>
+<div class="space-y-1.5 min-w-0 flex-1">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Name</p>
+<p class="font-title-md text-title-md text-on-surface">Aarav Sharma</p>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">DOB</p>
+<p class="font-body-sm text-body-sm text-on-surface">14/08/1994</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gender</p>
+<p class="font-body-sm text-body-sm text-on-surface">Male</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/40 flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Aadhaar Number</p>
+<p class="font-headline-sm text-headline-sm text-on-surface tracking-wider">XXXX XXXX 4829</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">qr_code_2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Document Details Card -->
+<section aria-label="Document Details" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm p-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Document Details</h2>
+<dl class="divide-y divide-outline-variant/40">
+<div class="py-3 flex items-center justify-between gap-4">
+<dt class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">badge</span>
+            Category
+          </dt>
+<dd class="font-label-lg text-label-lg text-on-surface text-right">Aadhaar Card</dd>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<dt class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">description</span>
+            File Type
+          </dt>
+<dd class="font-label-lg text-label-lg text-on-surface text-right">PDF</dd>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<dt class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">hard_drive</span>
+            File Size
+          </dt>
+<dd class="font-label-lg text-label-lg text-on-surface text-right">1.4 MB</dd>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<dt class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+            Upload Date
+          </dt>
+<dd class="font-label-lg text-label-lg text-on-surface text-right">12 Oct 2024</dd>
+</div>
+<div class="pt-3 flex items-center justify-between gap-4">
+<dt class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">cloud_done</span>
+            Storage Status
+          </dt>
+<dd class="font-label-lg text-label-lg text-primary text-right">Private Cloud - AES-256</dd>
+</div>
+</dl>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-2px_10px_0_rgba(15,23,42,0.06)]">
+<div class="max-w-md mx-auto px-4 py-3 flex items-center gap-2.5">
+<button class="flex-1 min-h-[44px] px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-primary active:scale-[0.98] transition-all" id="download-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+        Download
+      </button>
+<button class="min-h-[44px] px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-container-low active:scale-[0.98] transition-all" id="rename-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+        Rename
+      </button>
+<button class="min-h-[44px] px-3.5 rounded-lg bg-surface-container-lowest border border-error/40 text-error font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-error-container/40 active:scale-[0.98] transition-all" id="delete-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+        Delete
+      </button>
+</div>
+</footer>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-md text-label-md shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap" id="toast">
+    Action completed
+  </div>
+<script>
+    const favBtn = document.getElementById('fav-btn');
+    const favIcon = document.getElementById('fav-icon');
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const fitBtn = document.getElementById('fit-btn');
+    const zoomLevelEl = document.getElementById('zoom-level');
+    const previewWrapper = document.getElementById('preview-wrapper');
+    const toast = document.getElementById('toast');
+
+    let isFav = false;
+    let zoom = 100;
+    let toastTimeout;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    favBtn.addEventListener('click', () => {
+      isFav = !isFav;
+      if (isFav) {
+        favIcon.classList.add('star-filled', 'text-primary');
+        showToast('Added to Favourites');
+      } else {
+        favIcon.classList.remove('star-filled', 'text-primary');
+        showToast('Removed from Favourites');
+      }
+    });
+
+    function updateZoom() {
+      zoomLevelEl.textContent = `${zoom}%`;
+      previewWrapper.style.transform = `scale(${zoom / 100})`;
+    }
+
+    zoomInBtn.addEventListener('click', () => {
+      if (zoom < 150) {
+        zoom += 10;
+        updateZoom();
+      }
+    });
+
+    zoomOutBtn.addEventListener('click', () => {
+      if (zoom > 70) {
+        zoom -= 10;
+        updateZoom();
+      }
+    });
+
+    fitBtn.addEventListener('click', () => {
+      zoom = 100;
+      updateZoom();
+      showToast('Fit to screen');
+    });
+
+    document.getElementById('download-btn').addEventListener('click', () => {
+      showToast('Downloading Sample_Aadhaar_Card.pdf...');
+    });
+
+    document.getElementById('rename-btn').addEventListener('click', () => {
+      const currentTitle = document.getElementById('doc-title').textContent;
+      const newTitle = prompt('Rename document:', currentTitle);
+      if (newTitle && newTitle.trim()) {
+        document.getElementById('doc-title').textContent = newTitle.trim();
+        showToast('Document renamed');
+      }
+    });
+
+    document.getElementById('delete-btn').addEventListener('click', () => {
+      showToast('Moved to Trash');
+    });
+  </script>
+</body></html>

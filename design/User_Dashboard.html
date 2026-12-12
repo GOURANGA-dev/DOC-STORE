@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocuVault - Digital Document Locker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#7f2500",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-error-container": "#93000a",
+            "outline": "#747686",
+            "on-primary-container": "#cad3ff",
+            "surface-tint": "#2151da",
+            "primary-container": "#1d4ed8",
+            "tertiary-container": "#a73400",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#ffc9b7",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dae2fd",
+            "on-primary-fixed": "#001551",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#0039b5",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface": "#f8f9ff",
+            "on-surface-variant": "#434655",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-fixed": "#390c00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#0037b0",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-primary": "#b7c4ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#832700",
+            "outline-variant": "#c4c5d7",
+            "on-secondary-fixed": "#131b2e",
+            "error-container": "#ffdad6",
+            "secondary": "#565e74",
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#dae2fd",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-24">
+<header class="sticky top-0 z-40 bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">DocuVault</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Language" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<button aria-label="Notifications" class="relative w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Profile" class="w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-all duration-200 active:scale-95" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md">
+            AK
+          </div>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+<section class="flex items-center justify-between gap-3">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Hello, Aarav</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Your official records are encrypted and synced</p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-fixed text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-label-sm text-label-sm">Verified Vault</span>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Documents</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+</div>
+<div class="mt-3">
+<p class="font-headline-md text-headline-md text-on-surface">24 Files</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">8 categories</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Storage Used</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">cloud_done</span>
+</div>
+</div>
+<div class="mt-3">
+<p class="font-title-md text-title-md text-on-surface">185 MB <span class="font-body-sm text-body-sm text-on-surface-variant">/ 2 GB</span></p>
+<div class="w-full h-1.5 bg-surface-container rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 12%;"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-3">
+<button class="min-h-[48px] bg-primary-container text-on-primary rounded-lg px-4 py-3 flex items-center justify-center gap-2 shadow-sm hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+<span class="font-label-lg text-label-lg">Quick Scan</span>
+</button>
+<button class="min-h-[48px] bg-surface-container-lowest border border-primary-container text-primary-container rounded-lg px-4 py-3 flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span class="font-label-lg text-label-lg">Upload Document</span>
+</button>
+</section>
+<section>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-12 pl-11 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed transition-all" id="doc-search" placeholder="Search documents or categories..." type="search"/>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recently Uploaded</h2>
+<button class="font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors" type="button">View All</button>
+</div>
+<div class="space-y-2.5" id="recent-list">
+<article class="doc-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Aadhaar_Card_Sample.pdf</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aadhaar Card • 12 Oct 2025</p>
+</div>
+</div>
+<button aria-label="Favourite document" class="fav-btn w-11 h-11 rounded-full flex items-center justify-center text-primary-container hover:bg-surface-container-low transition-colors shrink-0" data-fav="true" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</article>
+<article class="doc-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">PAN_Card_Sample.jpg</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">PAN Card • 08 Oct 2025</p>
+</div>
+</div>
+<button aria-label="Favourite document" class="fav-btn w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors shrink-0" data-fav="false" type="button">
+<span class="material-symbols-outlined">star</span>
+</button>
+</article>
+<article class="doc-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Passport_Renewal_2025.pdf</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Passport • 02 Oct 2025</p>
+</div>
+</div>
+<button aria-label="Favourite document" class="fav-btn w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors shrink-0" data-fav="false" type="button">
+<span class="material-symbols-outlined">star</span>
+</button>
+</article>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Document Categories</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 Folders</span>
+</div>
+<div class="grid grid-cols-2 gap-3" id="category-grid">
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Aadhaar Card</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 Files</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">PAN Card</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 File</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Passport</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 Files</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Driving Licence</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 Files</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">how_to_vote</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Voter ID</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 File</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Educational Certificates</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">6 Files</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Bank Documents</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5 Files</p>
+</div>
+</button>
+<button class="cat-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center gap-3 text-left hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" type="button">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">apps</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">More</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 Files</p>
+</div>
+</button>
+</div>
+</section>
+</main>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-md flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-primary rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-sm text-label-sm mt-0.5">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Admin</span>
+</a>
+</nav>
+<script>
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isFav = btn.getAttribute('data-fav') === 'true';
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isFav) {
+          btn.setAttribute('data-fav', 'false');
+          btn.classList.remove('text-primary-container');
+          btn.classList.add('text-on-surface-variant');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        } else {
+          btn.setAttribute('data-fav', 'true');
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('text-primary-container');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      });
+    });
+
+    const searchInput = document.getElementById('doc-search');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.doc-card, .cat-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        request.auth.token.phone_number != null
+      );
+    }
+
+    // Connection validation document (read-only health check)
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // User Encrypted Document Locker
+    match /users/{userId}/documents/{documentId} {
+      function isOwner() {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      function isValidMetadata(meta) {
+        return meta is map &&
+          meta.keys().hasOnly([
+            'holderName', 'docNumber', 'dob', 'gender',
+            'issuer', 'validUntil', 'scanSides',
+            'autoCropEnabled', 'e2eeCipherPreview'
+          ]) &&
+          (!('holderName' in meta) || (meta.holderName is string && meta.holderName.size() <= 120)) &&
+          (!('docNumber' in meta) || (meta.docNumber is string && meta.docNumber.size() <= 80)) &&
+          (!('dob' in meta) || (meta.dob is string && meta.dob.size() <= 40)) &&
+          (!('gender' in meta) || (meta.gender is string && meta.gender.size() <= 30)) &&
+          (!('issuer' in meta) || (meta.issuer is string && meta.issuer.size() <= 160)) &&
+          (!('validUntil' in meta) || (meta.validUntil is string && meta.validUntil.size() <= 40)) &&
+          (!('scanSides' in meta) || meta.scanSides in ['single', 'both']) &&
+          (!('autoCropEnabled' in meta) || meta.autoCropEnabled is bool) &&
+          (!('e2eeCipherPreview' in meta) || (meta.e2eeCipherPreview is string && meta.e2eeCipherPreview.size() <= 512));
+      }
+
+      function isValidDocument(data) {
+        return data.keys().hasAll([
+            'id', 'ownerId', 'name', 'category', 'icon', 'fileType',
+            'sizeBytes', 'sizeLabel', 'uploadDate', 'favourite',
+            'storageStatus', 'previewVariant'
+          ]) &&
+          data.keys().hasOnly([
+            'id', 'ownerId', 'name', 'category', 'icon', 'fileType',
+            'sizeBytes', 'sizeLabel', 'uploadDate', 'favourite',
+            'storageStatus', 'previewVariant', 'dataUrl', 'pages',
+            'metadata', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidId(data.id) &&
+          data.id == documentId &&
+          isValidId(data.ownerId) &&
+          data.ownerId == request.auth.uid &&
+          data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+          data.category is string && data.category.size() >= 1 && data.category.size() <= 100 &&
+          data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 50 &&
+          data.fileType in ['PDF', 'JPG', 'PNG'] &&
+          data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 104857600 &&
+          data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 50 &&
+          data.uploadDate is string && data.uploadDate.size() >= 1 && data.uploadDate.size() <= 50 &&
+          data.favourite is bool &&
+          data.storageStatus is string && data.storageStatus.size() >= 1 && data.storageStatus.size() <= 120 &&
+          data.previewVariant in [
+            'aadhaar', 'pan', 'passport', 'driving', 'voter',
+            'bank', 'education', 'scanned', 'uploaded'
+          ] &&
+          (!('dataUrl' in data) || (data.dataUrl is string && data.dataUrl.size() <= 950000)) &&
+          (!('pages' in data) || (
+            data.pages is list &&
+            data.pages.size() <= 10 &&
+            (data.pages.size() == 0 || (data.pages[0] is string && data.pages[0].size() <= 950000))
+          )) &&
+          (!('metadata' in data) || isValidMetadata(data.metadata)) &&
+          (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
+          (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+      }
+
+      allow get: if isOwner() && isValidId(documentId);
+      allow list: if isOwner();
+      allow create: if isVerifiedUser() && isOwner() && isValidId(documentId) && isValidDocument(incoming());
+      allow update: if isVerifiedUser() &&
+        isOwner() &&
+        isValidId(documentId) &&
+        isValidDocument(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt) &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['favourite']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'icon', 'fileType', 'sizeBytes',
+            'sizeLabel', 'storageStatus', 'previewVariant',
+            'dataUrl', 'pages', 'metadata', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isOwner() && isValidId(documentId);
+    }
+  }
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Digital Document Locker - Scanner</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#7f2500",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-error-container": "#93000a",
+            "outline": "#747686",
+            "on-primary-container": "#cad3ff",
+            "surface-tint": "#2151da",
+            "primary-container": "#1d4ed8",
+            "tertiary-container": "#a73400",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#ffc9b7",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dae2fd",
+            "on-primary-fixed": "#001551",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#0039b5",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface": "#f8f9ff",
+            "on-surface-variant": "#434655",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-fixed": "#390c00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#0037b0",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-primary": "#b7c4ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#832700",
+            "outline-variant": "#c4c5d7",
+            "on-secondary-fixed": "#131b2e",
+            "error-container": "#ffdad6",
+            "secondary": "#565e74",
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#dae2fd",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-on-background relative overflow-hidden shadow-2xl">
+<!-- Top Bar -->
+<header class="flex items-center justify-between px-4 h-16 bg-on-background/90 backdrop-blur-md z-20 shrink-0">
+<button aria-label="Close scanner" class="w-11 h-11 flex items-center justify-center rounded-full text-on-primary hover:bg-inverse-surface transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<div class="flex items-center gap-2 bg-inverse-surface/90 border border-outline/30 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] text-inverse-primary">layers</span>
+<span class="font-label-md text-label-md text-inverse-on-surface" id="page-counter">Multi-page (2)</span>
+</div>
+<button aria-label="Toggle flash" class="w-11 h-11 flex items-center justify-center rounded-full text-on-primary hover:bg-inverse-surface transition-colors active:scale-95" id="flash-toggle" type="button">
+<span class="material-symbols-outlined text-[24px]" id="flash-icon">flash_on</span>
+</button>
+</header>
+<!-- Dark Camera Viewfinder Area -->
+<main class="relative flex-1 flex flex-col items-center justify-center px-6 py-4 bg-on-background overflow-hidden">
+<!-- Subtle Viewfinder Grid Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-15 grid grid-cols-3 grid-rows-3">
+<div class="border-r border-b border-outline-variant"></div>
+<div class="border-r border-b border-outline-variant"></div>
+<div class="border-b border-outline-variant"></div>
+<div class="border-r border-b border-outline-variant"></div>
+<div class="border-r border-b border-outline-variant"></div>
+<div class="border-b border-outline-variant"></div>
+<div class="border-r border-outline-variant"></div>
+<div class="border-r border-outline-variant"></div>
+<div></div>
+</div>
+<!-- Auto-Crop Active Pill -->
+<div class="mb-4 z-10 flex items-center gap-1.5 bg-inverse-surface/85 backdrop-blur-md border border-primary-container/50 px-3 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface">Auto-Crop Active</span>
+</div>
+<!-- Sample Document Frame with Royal Blue Corner Detection Handles -->
+<div class="relative w-full max-w-[300px] aspect-[3/4] bg-surface-container-lowest rounded-lg shadow-2xl overflow-visible z-10">
+<!-- Document Image -->
+<div class="w-full h-full rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover transition-all duration-300" data-alt="A crisp, high-resolution top-down photograph of an official legal tax document and identity verification form resting on a dark slate surface. The paper is bright white with clean structured typography, official government-style headers, and a subtle blue verification stamp. Soft, even studio lighting illuminates the page for optimal optical character recognition, matching a modern corporate minimalist aesthetic." id="document-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL29QzephrQZJLr_qeH3_k7GINnAS8L2hZ07H8CWhMwUbYakZdRtC81pN2wTHVhio8E7TW2mJDObYXn5m-zoExVyyR9g1nF82reSCy4-Bp06C9jE0xQbRfyyGcb3qSD4Lvb7wPy0COZ9Xqkxsnu538KPfy1AUq7mN88zJnTpX388mdnZ0cD3b7bn7F8ptHXJvMvtv4avsyM6I9qdgmRh7cHhhqSf0SipWJsKKy0kwO"/>
+<!-- Royal Blue Bounding Box -->
+<div class="absolute inset-0 border-2 border-primary-container/80 rounded-lg pointer-events-none"></div>
+</div>
+<!-- Top-Left Handle -->
+<div class="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-primary-container rounded-tl-md flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-full border-2 border-on-primary shadow"></div>
+</div>
+<!-- Top-Right Handle -->
+<div class="absolute -top-2 -right-2 w-6 h-6 border-t-4 border-r-4 border-primary-container rounded-tr-md flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-full border-2 border-on-primary shadow"></div>
+</div>
+<!-- Bottom-Left Handle -->
+<div class="absolute -bottom-2 -left-2 w-6 h-6 border-b-4 border-l-4 border-primary-container rounded-bl-md flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-full border-2 border-on-primary shadow"></div>
+</div>
+<!-- Bottom-Right Handle -->
+<div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-4 border-r-4 border-primary-container rounded-br-md flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary-container rounded-full border-2 border-on-primary shadow"></div>
+</div>
+</div>
+<!-- Capture Flash Overlay -->
+<div class="absolute inset-0 bg-on-primary opacity-0 pointer-events-none transition-opacity duration-150 z-30" id="capture-flash"></div>
+</main>
+<!-- Enhancement Filter Strip -->
+<section aria-label="Enhancement filters" class="bg-surface-container-lowest border-t border-outline-variant px-4 py-3 z-20 shrink-0">
+<div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+<button class="filter-btn flex-1 min-w-[76px] py-2 px-3 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-all" data-filter="none" type="button">
+          Original
+        </button>
+<button class="filter-btn active flex-1 min-w-[88px] py-2 px-3 rounded-lg font-label-md text-label-md bg-primary-fixed text-primary border border-primary-container/30 transition-all" data-filter="contrast(1.18) saturate(1.15) brightness(1.04)" type="button">
+          Magic Color
+        </button>
+<button class="filter-btn flex-1 min-w-[80px] py-2 px-3 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-all" data-filter="grayscale(100%) contrast(1.1)" type="button">
+          Grayscale
+        </button>
+<button class="filter-btn flex-1 min-w-[68px] py-2 px-3 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-all" data-filter="grayscale(100%) contrast(1.65) brightness(1.08)" type="button">
+          B&amp;W
+        </button>
+</div>
+</section>
+<!-- Bottom Control Bar -->
+<footer class="bg-surface-container-lowest px-4 pt-2 pb-6 flex items-center justify-between gap-3 z-20 shrink-0">
+<!-- Gallery / Upload Thumbnail -->
+<button aria-label="Upload from gallery" class="relative w-12 h-12 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low flex items-center justify-center shrink-0 active:scale-95 transition-transform" type="button">
+<img class="w-full h-full object-cover" data-alt="A small square thumbnail preview of a recently scanned financial statement document in a clean white folder interface, featuring crisp dark text and subtle royal blue highlights under bright studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJp9F_qGYnhdNHz6IGSwi1oCBUHJvNvIYfG7Y039PP71dxh0Uzx1IfRXiQd8GUQ7D_G6G_AOAKLBPa4wrA0e6wCic3ALu3OFasytD26ZhZG3-mAd6FNewPe-NU7nlr10Jr2Mcf4ZgLNMGx2HATuO-m1nYBA83mdtG06vHXr-CxEcs3gPYDQNBnYfImjsVpQXUq0eCMo20S4Xgh-f5qhAW6lO3AtfhN4uuItzega3JU"/>
+<div class="absolute inset-0 bg-on-background/25 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-on-primary">photo_library</span>
+</div>
+</button>
+<!-- Large Circular Royal Blue Camera Capture Shutter Button -->
+<button aria-label="Capture document" class="w-16 h-16 rounded-full bg-primary-container p-1 flex items-center justify-center shadow-lg active:scale-90 transition-transform shrink-0" id="shutter-btn" type="button">
+<div class="w-full h-full rounded-full border-2 border-on-primary bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px] text-on-primary">photo_camera</span>
+</div>
+</button>
+<!-- Save as PDF (2) Primary Action Button -->
+<button class="h-11 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-all shrink-0" id="save-pdf-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span id="save-pdf-label">Save as PDF (2)</span>
+</button>
+</footer>
+</div>
+<script>
+    const flashToggle = document.getElementById('flash-toggle');
+    const flashIcon = document.getElementById('flash-icon');
+    let flashOn = true;
+
+    flashToggle.addEventListener('click', () => {
+      flashOn = !flashOn;
+      flashIcon.textContent = flashOn ? 'flash_on' : 'flash_off';
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const docPreview = document.getElementById('document-preview');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-primary-fixed', 'text-primary', 'border-primary-container/30');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant/60');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant/60');
+        btn.classList.add('bg-primary-fixed', 'text-primary', 'border-primary-container/30');
+        docPreview.style.filter = btn.getAttribute('data-filter');
+      });
+    });
+
+    const shutterBtn = document.getElementById('shutter-btn');
+    const captureFlash = document.getElementById('capture-flash');
+    const pageCounter = document.getElementById('page-counter');
+    const savePdfLabel = document.getElementById('save-pdf-label');
+    let pageCount = 2;
+
+    shutterBtn.addEventListener('click', () => {
+      captureFlash.classList.remove('opacity-0');
+      captureFlash.classList.add('opacity-70');
+      setTimeout(() => {
+        captureFlash.classList.remove('opacity-70');
+        captureFlash.classList.add('opacity-0');
+      }, 150);
+
+      pageCount += 1;
+      pageCounter.textContent = `Multi-page (${pageCount})`;
+      savePdfLabel.textContent = `Save as PDF (${pageCount})`;
+    });
+  </script>
+</body></html>

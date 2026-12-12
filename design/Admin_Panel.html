@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocuVault - Admin Console</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#7f2500",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-error-container": "#93000a",
+            "outline": "#747686",
+            "on-primary-container": "#cad3ff",
+            "surface-tint": "#2151da",
+            "primary-container": "#1d4ed8",
+            "tertiary-container": "#a73400",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#ffc9b7",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dae2fd",
+            "on-primary-fixed": "#001551",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#0039b5",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface": "#f8f9ff",
+            "on-surface-variant": "#434655",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-fixed": "#390c00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#0037b0",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-primary": "#b7c4ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#832700",
+            "outline-variant": "#c4c5d7",
+            "on-secondary-fixed": "#131b2e",
+            "error-container": "#ffdad6",
+            "secondary": "#565e74",
+            "surface-container-high": "#dce9ff",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#dae2fd",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">DocuVault</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95 relative" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-tertiary"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+<!-- Admin Console Header & Security Audit Indicator -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Admin Console</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Digital Document Locker Governance</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+          Super Admin
+        </span>
+</div>
+<!-- Security Audit Indicator Banner -->
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Security Audit Active</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">AES-256-GCM</span>
+</div>
+</section>
+<!-- Bento KPI Stat Cards -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Total Users -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Users</span>
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-on-surface">1,248</p>
+<p class="font-body-sm text-body-sm text-primary mt-0.5">+18 this week</p>
+</div>
+</div>
+<!-- Active Users -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Users</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</div>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-on-surface">984</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">78.8% active rate</p>
+</div>
+</div>
+<!-- Total Storage (Full Width Bento Card) -->
+<div class="col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex items-center justify-between gap-4">
+<div class="space-y-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Storage</span>
+<div class="flex items-baseline gap-1.5">
+<p class="font-headline-md text-headline-md text-on-surface">142.6 GB</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 500 GB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">28.5% capacity allocated</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">cloud_done</span>
+</div>
+</div>
+</section>
+<!-- Storage Usage Monitoring Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Storage Usage Monitoring</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted vault distribution</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2.5 py-1 rounded-lg">Healthy</span>
+</div>
+<!-- Stacked Progress Bar -->
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 44%;"></div>
+<div class="h-full bg-primary-fixed-dim" style="width: 28%;"></div>
+<div class="h-full bg-secondary" style="width: 18%;"></div>
+<div class="h-full bg-tertiary-container" style="width: 10%;"></div>
+</div>
+<!-- Breakdown Legend -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">ID &amp; Tax</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">62.7 GB</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Medical</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">39.9 GB</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Legal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">25.7 GB</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Backups</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">14.3 GB</span>
+</div>
+</div>
+</section>
+<!-- User Account Management Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">User Account Management</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 4 of 1,248</span>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="userSearchInput" placeholder="Search users by name or email..." type="text"/>
+</div>
+<!-- User Rows Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm divide-y divide-outline-variant overflow-hidden" id="userListContainer">
+<!-- User Row 1 -->
+<div class="user-row flex items-center justify-between gap-3 p-4" data-email="elena.rostova@docuvault.io" data-name="Elena Rostova">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<p class="font-title-md text-title-md text-on-surface truncate">Elena Rostova</p>
+<span class="status-badge font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-primary">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">elena.rostova@docuvault.io</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Storage: 4.8 GB</p>
+</div>
+<button aria-checked="true" aria-label="Toggle Elena Rostova status" class="user-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+<!-- User Row 2 -->
+<div class="user-row flex items-center justify-between gap-3 p-4" data-email="m.vance@enterprise.org" data-name="Marcus Vance">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<p class="font-title-md text-title-md text-on-surface truncate">Marcus Vance</p>
+<span class="status-badge font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-primary">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">m.vance@enterprise.org</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Storage: 12.2 GB</p>
+</div>
+<button aria-checked="true" aria-label="Toggle Marcus Vance status" class="user-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+<!-- User Row 3 -->
+<div class="user-row flex items-center justify-between gap-3 p-4" data-email="sophia.chen@legalvault.com" data-name="Sophia Chen">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<p class="font-title-md text-title-md text-on-surface truncate">Sophia Chen</p>
+<span class="status-badge font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">Inactive</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">sophia.chen@legalvault.com</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Storage: 1.4 GB</p>
+</div>
+<button aria-checked="false" aria-label="Toggle Sophia Chen status" class="user-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline-variant transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out translate-x-0"></span>
+</button>
+</div>
+<!-- User Row 4 -->
+<div class="user-row flex items-center justify-between gap-3 p-4" data-email="d.thorne@medrecords.net" data-name="David K. Thorne">
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<p class="font-title-md text-title-md text-on-surface truncate">David K. Thorne</p>
+<span class="status-badge font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-primary">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">d.thorne@medrecords.net</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Storage: 8.6 GB</p>
+</div>
+<button aria-checked="true" aria-label="Toggle David K. Thorne status" class="user-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Audit Logs Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Audit Logs</h2>
+<button class="font-label-lg text-label-lg text-primary hover:underline" type="button">View All</button>
+</div>
+<!-- Recent Audited Events -->
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">person_check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium">User #402 Account Activated</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">By Super Admin • 12 mins ago</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">backup</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium">System Backup Completed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated Snapshot • 2 hours ago</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">key</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium">Vault Key Rotation Verified</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Security Policy #14 • Yesterday</p>
+</div>
+</div>
+</div>
+<!-- Zero-Knowledge Privacy Notice -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">lock</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Private document contents are encrypted and inaccessible to admins without explicit audited authorization.
+        </p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest shadow-md md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]">document_scanner</span>
+<span class="text-label-sm font-label-sm mt-0.5">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]">folder</span>
+<span class="text-label-sm font-label-sm mt-0.5">Files</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed text-primary rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="text-label-sm font-label-sm mt-0.5">Admin</span>
+</a>
+</nav>
+<script>
+    // Interactive User Search Filter
+    const searchInput = document.getElementById('userSearchInput');
+    const userRows = document.querySelectorAll('.user-row');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      userRows.forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const email = row.dataset.email.toLowerCase();
+        if (name.includes(query) || email.includes(query)) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+
+    // Interactive Active/Inactive Toggle Switches
+    document.querySelectorAll('.user-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        toggle.setAttribute('aria-checked', String(nextState));
+
+        const knob = toggle.querySelector('.toggle-knob');
+        const row = toggle.closest('.user-row');
+        const badge = row.querySelector('.status-badge');
+
+        if (nextState) {
+          toggle.classList.remove('bg-outline-variant');
+          toggle.classList.add('bg-primary-container');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+          badge.textContent = 'Active';
+          badge.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          badge.classList.add('bg-primary-fixed', 'text-primary');
+        } else {
+          toggle.classList.remove('bg-primary-container');
+          toggle.classList.add('bg-outline-variant');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0');
+          badge.textContent = 'Inactive';
+          badge.classList.remove('bg-primary-fixed', 'text-primary');
+          badge.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "DOC STORE — End-to-End Encrypted Document Locker",
+  "description": "End-to-end encrypted document store with name, mobile, password, and OTP registration, dual-side scanner, and masked copy sharing.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

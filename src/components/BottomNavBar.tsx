@@ -13,8 +13,8 @@ export const BottomNavBar: React.FC = () => {
 
   return (
     <nav
-      aria-label="Android Primary Navigation"
-      className="sticky bottom-0 w-full z-40 @[640px]:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around items-center px-4 py-2 shrink-0 transition-colors"
+      aria-label="Mobile Web Navigation"
+      className="fixed bottom-0 left-0 right-0 w-full z-40 md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around items-center px-4 py-2 shrink-0 transition-colors"
     >
       <div className="flex justify-around items-center w-full max-w-md mx-auto gap-2">
         {items.map((item) => {

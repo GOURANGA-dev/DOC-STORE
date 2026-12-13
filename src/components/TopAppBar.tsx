@@ -52,38 +52,38 @@ export const TopAppBar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 shrink-0 transition-colors">
-      <div className="flex justify-between items-center w-full px-2.5 @[640px]:px-6 h-16 max-w-7xl mx-auto gap-1.5 @[640px]:gap-8">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shrink-0 transition-colors">
+      <div className="flex justify-between items-center w-full px-4 sm:px-6 lg:px-8 h-16 max-w-7xl mx-auto gap-3 md:gap-8">
         {/* Brand / Security Status Zone (App name removed on Dashboard per user request) */}
         <button
           type="button"
           onClick={() => navigate('dashboard')}
           aria-label="Personal Encrypted Vault"
-          className="flex items-center gap-1.5 @[640px]:gap-2 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg py-1"
+          className="flex items-center gap-2 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg py-1"
         >
-          <div className="w-8 h-8 @[640px]:w-9 @[640px]:h-9 rounded-xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200/80 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
-            <span className="material-symbols-outlined icon-filled text-[18px] @[640px]:text-[20px]">
+          <div className="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200/80 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
+            <span className="material-symbols-outlined icon-filled text-[18px] md:text-[20px]">
               verified_user
             </span>
           </div>
           {route === 'dashboard' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-1 @[640px]:px-2.5 rounded-full bg-orange-50 dark:bg-orange-500/15 border border-orange-200/80 dark:border-orange-500/30 text-orange-700 dark:text-orange-300 text-[10px] @[640px]:text-[11px] font-bold tracking-wide whitespace-nowrap min-w-0 truncate">
-              <span className="material-symbols-outlined icon-filled text-[13px] @[640px]:text-[14px] shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-500/15 border border-orange-200/80 dark:border-orange-500/30 text-orange-700 dark:text-orange-300 text-[10.5px] md:text-[11.5px] font-bold tracking-wide whitespace-nowrap min-w-0 truncate">
+              <span className="material-symbols-outlined icon-filled text-[13px] md:text-[14px] shrink-0">
                 enhanced_encryption
               </span>
               <span className="truncate">End-to-End Encrypted</span>
             </span>
           ) : (
-            <span className="font-display text-[17px] @[640px]:text-[19px] font-bold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap truncate">
+            <span className="font-display text-[17px] md:text-[19px] font-bold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap truncate">
               DOC STORE
             </span>
           )}
         </button>
 
-        {/* Desktop Nav Tabs (Orange active tabs) */}
+        {/* Desktop Web Navigation Tabs (Orange active tabs) */}
         <nav
-          aria-label="Primary desktop navigation"
-          className="hidden @[640px]:flex items-center gap-2"
+          aria-label="Primary web navigation"
+          className="hidden md:flex items-center gap-2"
         >
           {navItems.map((item) => {
             const active = route === item.route;
@@ -110,7 +110,7 @@ export const TopAppBar: React.FC = () => {
         </nav>
 
         {/* Utility / Profile Action Zone */}
-        <div className="flex items-center gap-0.5 @[640px]:gap-1 shrink-0 relative" ref={menuRef}>
+        <div className="flex items-center gap-1 md:gap-1.5 shrink-0 relative" ref={menuRef}>
           <PWAInstallButton variant="header" />
 
           <button
@@ -120,9 +120,9 @@ export const TopAppBar: React.FC = () => {
             }
             aria-pressed={theme === 'dark'}
             onClick={toggleTheme}
-            className="w-8 h-8 @[640px]:w-10 @[640px]:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
+            className="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
           >
-            <span className="material-symbols-outlined text-[20px] @[640px]:text-[21px]">
+            <span className="material-symbols-outlined text-[20px] md:text-[21px]">
               {theme === 'dark' ? 'light_mode' : 'dark_mode'}
             </span>
           </button>
@@ -131,9 +131,9 @@ export const TopAppBar: React.FC = () => {
             type="button"
             aria-label="Language"
             onClick={() => setOpenMenu(openMenu === 'lang' ? null : 'lang')}
-            className="w-8 h-8 @[640px]:w-10 @[640px]:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
+            className="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
           >
-            <span className="material-symbols-outlined text-[20px] @[640px]:text-[22px]">
+            <span className="material-symbols-outlined text-[20px] md:text-[22px]">
               translate
             </span>
           </button>
@@ -146,13 +146,13 @@ export const TopAppBar: React.FC = () => {
               setOpenMenu(next);
               if (next === 'notif') markAllNotificationsRead();
             }}
-            className="relative w-8 h-8 @[640px]:w-10 @[640px]:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
+            className="relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
           >
-            <span className="material-symbols-outlined text-[20px] @[640px]:text-[22px]">
+            <span className="material-symbols-outlined text-[20px] md:text-[22px]">
               notifications
             </span>
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 @[640px]:top-2.5 @[640px]:right-2.5 w-2 h-2 rounded-full bg-orange-600" />
+              <span className="absolute top-2 right-2 md:top-2.5 md:right-2.5 w-2 h-2 rounded-full bg-orange-600" />
             )}
           </button>
 
@@ -162,9 +162,9 @@ export const TopAppBar: React.FC = () => {
             onClick={() =>
               setOpenMenu(openMenu === 'profile' ? null : 'profile')
             }
-            className="w-8 h-8 @[640px]:w-10 @[640px]:h-10 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
+            className="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95"
           >
-            <div className="w-7 h-7 @[640px]:w-8 @[640px]:h-8 rounded-full bg-orange-600 text-white flex items-center justify-center text-[11px] @[640px]:text-xs font-semibold">
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-orange-600 text-white flex items-center justify-center text-[11px] md:text-xs font-semibold">
               {session.initials}
             </div>
           </button>

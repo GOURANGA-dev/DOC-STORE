@@ -34,9 +34,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             className="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-500/15 hover:bg-orange-100 dark:hover:bg-orange-500/25 flex items-center gap-2 transition-colors"
           >
             <span className="material-symbols-outlined text-[16px]">
-              install_mobile
+              install_desktop
             </span>
-            <span>Install on Android / Mobile</span>
+            <span>Install Web App</span>
           </button>
           {showGuide && (
             <InstallGuideModal
@@ -56,14 +56,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           className="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 flex items-center gap-2 transition-colors"
         >
           <span className="material-symbols-outlined text-[16px]">
-            install_mobile
+            install_desktop
           </span>
           <span>
             {isInstallable
-              ? 'Install Android App'
+              ? 'Install DOC STORE App'
               : isIOS
-              ? 'Install on iPhone / iPad'
-              : 'Add to Android Home Screen'}
+              ? 'Add to Home Screen'
+              : 'Install Web App'}
           </span>
         </button>
         {showGuide && (
@@ -85,14 +85,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/70 dark:bg-orange-500/15 hover:bg-orange-100/80 dark:hover:bg-orange-500/25 text-orange-700 dark:text-orange-300 text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
         >
           <span className="material-symbols-outlined text-[18px]">
-            install_mobile
+            install_desktop
           </span>
           <span>
             {isInstallable
-              ? 'Install DOC STORE Android App'
+              ? 'Install DOC STORE Web App'
               : isIOS
-              ? 'Install on iPhone / iPad'
-              : 'Install as Android App'}
+              ? 'Add to iPhone / iPad'
+              : 'Install Web App on Desktop / Mobile'}
           </span>
         </button>
         {showGuide && (
@@ -118,7 +118,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 hover:bg-orange-700 px-3 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-colors whitespace-nowrap shrink-0"
       >
         <span className="material-symbols-outlined text-[15px]">
-          install_mobile
+          install_desktop
         </span>
         <span>{isIOS ? 'Install' : 'Install App'}</span>
       </button>
@@ -144,7 +144,7 @@ const InstallGuideModal: React.FC<{
         <div className="flex items-center gap-2.5">
           <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
             <span className="material-symbols-outlined text-[22px]">
-              android
+              install_desktop
             </span>
           </div>
           <div>
@@ -152,10 +152,10 @@ const InstallGuideModal: React.FC<{
               id="pwa-install-guide-title"
               className="font-display text-base font-bold text-slate-900 dark:text-slate-100"
             >
-              {isIOS ? 'Install on iPhone / iPad' : 'Install Android App'}
+              {isIOS ? 'Add to Home Screen' : 'Install DOC STORE Web App'}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Launch full-screen with offline vault access
+              Launch in a dedicated window with offline access
             </p>
           </div>
         </div>
